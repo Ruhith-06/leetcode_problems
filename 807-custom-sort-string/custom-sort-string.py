@@ -1,13 +1,17 @@
 class Solution:
     def customSortString(self, order: str, s: str) -> str:
-        l = []
-        l2 = []
-        s = list(s)
-        for i in order:
-            while i in s:
-                l.append(i)
-                s.remove(i)
+        freq = [0] * 26
+        for i in s:
+            freq[ord(i)-97] += 1
 
-        l.extend(s)
-        return "".join(l)
+        ans = ""
+
+        for i in order:
+            idx = ord(i) - 97
+            ans += i * freq[idx]
+            freq[idx] = 0
         
+        for i in range(26):
+            if freq[i] > 0:
+                ans += chr(i+97) * freq[i]
+        return ans
