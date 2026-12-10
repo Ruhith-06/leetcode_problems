@@ -6,7 +6,6 @@
 class Solution:
     def pairSum(self, head: ListNode | None) -> int:
         slow = head
-        fast = head
         n = 0
         s,maxm = 0,0
         l = []
@@ -14,7 +13,7 @@ class Solution:
             n += 1
             l.append(slow.val)
             slow = slow.next
-        slow = head
+
         for i in range(n//2):
             s = l[i] + l[n-i-1]
             maxm = max(maxm,s)
