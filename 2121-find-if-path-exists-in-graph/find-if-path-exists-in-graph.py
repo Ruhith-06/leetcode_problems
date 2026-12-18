@@ -1,19 +1,23 @@
 class Solution:
     def validPath(self, n: int, edges: list[list[int]], source: int, destination: int) -> bool:
-        graph = [[] for i in range(n)]
+        
+        d={}
+        for i in range(n):
+            d[i]=[]
+
         for u,v in edges:
-            graph[u].append(v)
-            graph[v].append(u)
-        visited = [False]*n
-        q = []
-        q.append(source)
-        visited[source] = True
-        while(len(q) > 0):
-            a = q.pop()
-            if a == destination:
+            d[u].append(v)
+            d[v].append(u)
+        
+        q=[source]
+        v={source}
+
+        while q:
+            data=q.pop(0)
+            if data==destination:
                 return True
-            for neighbour in graph[a]:
-                if visited[neighbour] == False:
-                    q.append(neighbour)
-                    visited[neighbour] = True
+            for i in d[data]:
+                if i not in v:
+                    v.add(i)
+                    q.append(i)
         return False
