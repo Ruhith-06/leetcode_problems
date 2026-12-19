@@ -5,6 +5,6 @@ class Solution:
             prefix += word
             if prefix == s:
                 return True
-            if not s.startswith(prefix):
+            if len(prefix) > len(s):
                 return False
         return False
